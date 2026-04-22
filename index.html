@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobAlertHub — 200+ Tech Companies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #07070f;
+      --surface:  #0e0e1c;
+      --surface2: #13132a;
+      --border:   #1e1e3f;
+      --border2:  #2a2a55;
+      --text:     #e2e8f0;
+      --muted:    #6272a4;
+      --accent:   #6366f1;
+      --accent2:  #06b6d4;
+      --glow:     rgba(99,102,241,.35);
+      --glow2:    rgba(6,182,212,.25);
+      --sidebar-w: 248px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── LAYOUT ───────────────────────────────────────────────── */
+    .app { display: flex; min-height: 100vh; }
+
+    /* ── SIDEBAR ──────────────────────────────────────────────── */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 18px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo-gem {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+      box-shadow: 0 0 14px var(--glow);
+    }
+    .logo-title { font-size: 0.95rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+    .logo-title span { color: var(--accent2); }
+    .logo-sub { font-size: 0.68rem; color: var(--muted); margin-top: 1px; }
+
+    .sidebar-search {
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-search-inner {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .sidebar-search-inner svg { color: var(--muted); flex-shrink: 0; }
+    .sidebar-search-inner input {
+      background: none; border: none; outline: none;
+      color: var(--text); font-size: 0.83rem; width: 100%;
+      font-family: inherit;
+    }
+    .sidebar-search-inner input::placeholder { color: var(--muted); }
+
+    .sidebar-section-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--muted); text-transform: uppercase;
+      padding: 14px 18px 6px;
+    }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 9px 18px;
+      border: none; background: none;
+      cursor: pointer; text-align: left;
+      border-left: 2px solid transparent;
+      transition: all 0.15s;
+      border-radius: 0;
+    }
+    .nav-item:hover { background: var(--surface2); }
+    .nav-item.active {
+      background: rgba(99,102,241,.1);
+      border-left-color: var(--accent);
+    }
+    .nav-icon { font-size: 0.9rem; width: 20px; text-align: center; flex-shrink: 0; }
+    .nav-label { font-size: 0.82rem; font-weight: 500; color: #c4c9e2; flex: 1; }
+    .nav-item.active .nav-label { color: #fff; font-weight: 600; }
+    .nav-count {
+      font-size: 0.68rem; font-weight: 700;
+      background: var(--surface2);
+      color: var(--muted);
+      padding: 1px 7px; border-radius: 20px;
+      border: 1px solid var(--border2);
+    }
+    .nav-item.active .nav-count {
+      background: rgba(99,102,241,.25);
+      color: #a5b4fc;
+      border-color: rgba(99,102,241,.4);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 16px 18px;
+    }
+    .sidebar-stat {
+      display: flex; justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem; color: var(--muted);
+      padding: 4px 0;
+    }
+    .sidebar-stat strong { color: var(--accent2); font-weight: 700; }
+
+    /* ── MAIN ─────────────────────────────────────────────────── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ── TOP BAR ──────────────────────────────────────────────── */
+    .topbar {
+      padding: 28px 32px 0;
+      background: var(--bg);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .topbar h1 {
+      font-size: 1.75rem; font-weight: 900;
+      letter-spacing: -0.5px; color: #fff;
+      line-height: 1.15;
+    }
+    .topbar h1 span {
+      background: linear-gradient(90deg, #6366f1, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .topbar p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    .how-badge {
+      display: flex; align-items: flex-start; gap: 9px;
+      background: rgba(6,182,212,.07);
+      border: 1px solid rgba(6,182,212,.2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      max-width: 340px;
+      font-size: 0.78rem;
+      color: #67e8f9;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+    .how-badge svg { flex-shrink: 0; margin-top: 1px; }
+
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      padding: 18px 32px 0;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+    }
+    .stat-chip .sc-val { font-weight: 800; font-size: 1rem; color: #fff; }
+    .stat-chip .sc-label { color: var(--muted); }
+    .stat-chip.accent1 { border-color: rgba(99,102,241,.3); }
+    .stat-chip.accent1 .sc-val { color: #a5b4fc; }
+    .stat-chip.accent2 { border-color: rgba(6,182,212,.3); }
+    .stat-chip.accent2 .sc-val { color: #67e8f9; }
+    .stat-chip.accent3 { border-color: rgba(52,211,153,.3); }
+    .stat-chip.accent3 .sc-val { color: #6ee7b7; }
+
+    /* ── RESULTS BAR ──────────────────────────────────────────── */
+    .results-bar {
+      padding: 14px 32px 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .results-bar strong { color: #a5b4fc; }
+
+    /* ── GRID ─────────────────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      padding: 8px 32px 48px;
+    }
+
+    /* ── CARD ─────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border2);
+      box-shadow: 0 8px 32px rgba(0,0,0,.4), 0 0 0 1px var(--border2);
+    }
+    .card-accent-line {
+      height: 3px;
+      width: 100%;
+    }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+
+    .card-top { display: flex; align-items: center; gap: 13px; }
+
+    .c-logo {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; font-weight: 900;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      position: relative;
+      letter-spacing: -1px;
+    }
+
+    .c-info { flex: 1; min-width: 0; }
+    .c-name {
+      font-size: 0.92rem; font-weight: 700; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      letter-spacing: -0.2px;
+    }
+    .c-meta {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 4px;
+    }
+    .c-location { font-size: 0.72rem; color: var(--muted); }
+    .c-tag {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 2px 7px; border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* tier badge */
+    .tier-badge {
+      position: absolute;
+      top: -5px; right: -5px;
+      font-size: 0.55rem; font-weight: 900;
+      padding: 2px 5px; border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── BUTTONS ──────────────────────────────────────────────── */
+    .btn-row { display: flex; gap: 8px; margin-top: auto; }
+
+    .btn-alert {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 10px 12px;
+      border-radius: 9px;
+      text-decoration: none; font-size: 0.8rem; font-weight: 700;
+      font-family: inherit;
+      transition: all 0.2s;
+      white-space: nowrap;
+      border: none; cursor: pointer;
+    }
+
+    .btn-jobs {
+      display: flex; align-items: center; justify-content: center;
+      gap: 5px; padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      color: var(--muted);
+      text-decoration: none; font-size: 0.78rem; font-weight: 600;
+      font-family: inherit;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-jobs:hover { border-color: var(--accent); color: #c4c9e2; }
+
+    .alert-source {
+      font-size: 0.67rem;
+      display: flex; align-items: center; justify-content: center;
+      gap: 4px;
+      padding-top: 2px;
+    }
+    .alert-source.direct { color: #34d399; }
+    .alert-source.li { color: #818cf8; }
+
+    /* ── CATEGORY COLOUR TOKENS ───────────────────────────────── */
+    /* faang */
+    .cat-faang .card-accent-line { background: linear-gradient(90deg,#f59e0b,#fbbf24); }
+    .cat-faang .c-logo  { background: rgba(245,158,11,.12); color: #fbbf24; }
+    .cat-faang .c-tag   { background: rgba(245,158,11,.15); color: #fbbf24; }
+    .cat-faang .tier-badge { background: rgba(245,158,11,.2); color: #fde68a; }
+    .cat-faang .btn-alert { background: linear-gradient(135deg,#92400e,#b45309); color: #fde68a; box-shadow: 0 0 12px rgba(245,158,11,.2); }
+    .cat-faang .btn-alert:hover { box-shadow: 0 0 20px rgba(245,158,11,.4); filter: brightness(1.15); }
+    /* ai */
+    .cat-ai .card-accent-line { background: linear-gradient(90deg,#06b6d4,#0ea5e9); }
+    .cat-ai .c-logo  { background: rgba(6,182,212,.12); color: #67e8f9; }
+    .cat-ai .c-tag   { background: rgba(6,182,212,.15); color: #67e8f9; }
+    .cat-ai .tier-badge { background: rgba(6,182,212,.2); color: #a5f3fc; }
+    .cat-ai .btn-alert { background: linear-gradient(135deg,#164e63,#0e7490); color: #a5f3fc; box-shadow: 0 0 12px rgba(6,182,212,.2); }
+    .cat-ai .btn-alert:hover { box-shadow: 0 0 20px rgba(6,182,212,.45); filter: brightness(1.15); }
+    /* cloud */
+    .cat-cloud .card-accent-line { background: linear-gradient(90deg,#8b5cf6,#a78bfa); }
+    .cat-cloud .c-logo  { background: rgba(139,92,246,.12); color: #c4b5fd; }
+    .cat-cloud .c-tag   { background: rgba(139,92,246,.15); color: #c4b5fd; }
+    .cat-cloud .tier-badge { background: rgba(139,92,246,.2); color: #ddd6fe; }
+    .cat-cloud .btn-alert { background: linear-gradient(135deg,#2e1065,#4c1d95); color: #ddd6fe; box-shadow: 0 0 12px rgba(139,92,246,.2); }
+    .cat-cloud .btn-alert:hover { box-shadow: 0 0 20px rgba(139,92,246,.45); filter: brightness(1.15); }
+    /* fintech */
+    .cat-fintech .card-accent-line { background: linear-gradient(90deg,#10b981,#34d399); }
+    .cat-fintech .c-logo  { background: rgba(16,185,129,.12); color: #6ee7b7; }
+    .cat-fintech .c-tag   { background: rgba(16,185,129,.15); color: #6ee7b7; }
+    .cat-fintech .tier-badge { background: rgba(16,185,129,.2); color: #a7f3d0; }
+    .cat-fintech .btn-alert { background: linear-gradient(135deg,#064e3b,#065f46); color: #a7f3d0; box-shadow: 0 0 12px rgba(16,185,129,.2); }
+    .cat-fintech .btn-alert:hover { box-shadow: 0 0 20px rgba(16,185,129,.45); filter: brightness(1.15); }
+    /* saas */
+    .cat-saas .card-accent-line { background: linear-gradient(90deg,#f97316,#fb923c); }
+    .cat-saas .c-logo  { background: rgba(249,115,22,.12); color: #fdba74; }
+    .cat-saas .c-tag   { background: rgba(249,115,22,.15); color: #fdba74; }
+    .cat-saas .tier-badge { background: rgba(249,115,22,.2); color: #fed7aa; }
+    .cat-saas .btn-alert { background: linear-gradient(135deg,#7c2d12,#9a3412); color: #fed7aa; box-shadow: 0 0 12px rgba(249,115,22,.2); }
+    .cat-saas .btn-alert:hover { box-shadow: 0 0 20px rgba(249,115,22,.45); filter: brightness(1.15); }
+    /* security */
+    .cat-security .card-accent-line { background: linear-gradient(90deg,#ec4899,#f472b6); }
+    .cat-security .c-logo  { background: rgba(236,72,153,.12); color: #f9a8d4; }
+    .cat-security .c-tag   { background: rgba(236,72,153,.15); color: #f9a8d4; }
+    .cat-security .tier-badge { background: rgba(236,72,153,.2); color: #fbcfe8; }
+    .cat-security .btn-alert { background: linear-gradient(135deg,#831843,#9d174d); color: #fbcfe8; box-shadow: 0 0 12px rgba(236,72,153,.2); }
+    .cat-security .btn-alert:hover { box-shadow: 0 0 20px rgba(236,72,153,.45); filter: brightness(1.15); }
+    /* ecom */
+    .cat-ecom .card-accent-line { background: linear-gradient(90deg,#eab308,#facc15); }
+    .cat-ecom .c-logo  { background: rgba(234,179,8,.12); color: #fde047; }
+    .cat-ecom .c-tag   { background: rgba(234,179,8,.15); color: #fde047; }
+    .cat-ecom .tier-badge { background: rgba(234,179,8,.2); color: #fef08a; }
+    .cat-ecom .btn-alert { background: linear-gradient(135deg,#713f12,#854d0e); color: #fef08a; box-shadow: 0 0 12px rgba(234,179,8,.2); }
+    .cat-ecom .btn-alert:hover { box-shadow: 0 0 20px rgba(234,179,8,.45); filter: brightness(1.15); }
+    /* hardware */
+    .cat-hardware .card-accent-line { background: linear-gradient(90deg,#22c55e,#4ade80); }
+    .cat-hardware .c-logo  { background: rgba(34,197,94,.12); color: #86efac; }
+    .cat-hardware .c-tag   { background: rgba(34,197,94,.15); color: #86efac; }
+    .cat-hardware .tier-badge { background: rgba(34,197,94,.2); color: #bbf7d0; }
+    .cat-hardware .btn-alert { background: linear-gradient(135deg,#14532d,#166534); color: #bbf7d0; box-shadow: 0 0 12px rgba(34,197,94,.2); }
+    .cat-hardware .btn-alert:hover { box-shadow: 0 0 20px rgba(34,197,94,.45); filter: brightness(1.15); }
+    /* gaming */
+    .cat-gaming .card-accent-line { background: linear-gradient(90deg,#ef4444,#f87171); }
+    .cat-gaming .c-logo  { background: rgba(239,68,68,.12); color: #fca5a5; }
+    .cat-gaming .c-tag   { background: rgba(239,68,68,.15); color: #fca5a5; }
+    .cat-gaming .tier-badge { background: rgba(239,68,68,.2); color: #fecaca; }
+    .cat-gaming .btn-alert { background: linear-gradient(135deg,#7f1d1d,#991b1b); color: #fecaca; box-shadow: 0 0 12px rgba(239,68,68,.2); }
+    .cat-gaming .btn-alert:hover { box-shadow: 0 0 20px rgba(239,68,68,.45); filter: brightness(1.15); }
+    /* social */
+    .cat-social .card-accent-line { background: linear-gradient(90deg,#6366f1,#818cf8); }
+    .cat-social .c-logo  { background: rgba(99,102,241,.12); color: #a5b4fc; }
+    .cat-social .c-tag   { background: rgba(99,102,241,.15); color: #a5b4fc; }
+    .cat-social .tier-badge { background: rgba(99,102,241,.2); color: #c7d2fe; }
+    .cat-social .btn-alert { background: linear-gradient(135deg,#1e1b4b,#312e81); color: #c7d2fe; box-shadow: 0 0 12px rgba(99,102,241,.2); }
+    .cat-social .btn-alert:hover { box-shadow: 0 0 20px rgba(99,102,241,.45); filter: brightness(1.15); }
+    /* hr */
+    .cat-hr .card-accent-line { background: linear-gradient(90deg,#d946ef,#e879f9); }
+    .cat-hr .c-logo  { background: rgba(217,70,239,.12); color: #f0abfc; }
+    .cat-hr .c-tag   { background: rgba(217,70,239,.15); color: #f0abfc; }
+    .cat-hr .tier-badge { background: rgba(217,70,239,.2); color: #f5d0fe; }
+    .cat-hr .btn-alert { background: linear-gradient(135deg,#4a044e,#701a75); color: #f5d0fe; box-shadow: 0 0 12px rgba(217,70,239,.2); }
+    .cat-hr .btn-alert:hover { box-shadow: 0 0 20px rgba(217,70,239,.45); filter: brightness(1.15); }
+    /* devtools */
+    .cat-devtools .card-accent-line { background: linear-gradient(90deg,#14b8a6,#2dd4bf); }
+    .cat-devtools .c-logo  { background: rgba(20,184,166,.12); color: #5eead4; }
+    .cat-devtools .c-tag   { background: rgba(20,184,166,.15); color: #5eead4; }
+    .cat-devtools .tier-badge { background: rgba(20,184,166,.2); color: #99f6e4; }
+    .cat-devtools .btn-alert { background: linear-gradient(135deg,#042f2e,#134e4a); color: #99f6e4; box-shadow: 0 0 12px rgba(20,184,166,.2); }
+    .cat-devtools .btn-alert:hover { box-shadow: 0 0 20px rgba(20,184,166,.45); filter: brightness(1.15); }
+    /* other */
+    .cat-other .card-accent-line { background: linear-gradient(90deg,#64748b,#94a3b8); }
+    .cat-other .c-logo  { background: rgba(100,116,139,.12); color: #cbd5e1; }
+    .cat-other .c-tag   { background: rgba(100,116,139,.15); color: #cbd5e1; }
+    .cat-other .tier-badge { background: rgba(100,116,139,.2); color: #e2e8f0; }
+    .cat-other .btn-alert { background: linear-gradient(135deg,#1e293b,#334155); color: #e2e8f0; box-shadow: 0 0 12px rgba(100,116,139,.15); }
+    .cat-other .btn-alert:hover { box-shadow: 0 0 20px rgba(100,116,139,.3); filter: brightness(1.15); }
+
+    /* ── NO RESULTS ───────────────────────────────────────────── */
+    .no-results {
+      grid-column: 1/-1; text-align: center;
+      padding: 80px 20px; color: var(--muted);
+    }
+    .no-results svg { margin-bottom: 14px; opacity: 0.3; }
+    .no-results p { font-size: 0.9rem; }
+
+    /* ── SCROLLBAR ────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      :root { --sidebar-w: 0px; }
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .topbar, .stats-row, .results-bar { padding-left: 16px; padding-right: 16px; }
+      .grid { padding: 8px 16px 48px; grid-template-columns: 1fr; }
+      .topbar h1 { font-size: 1.4rem; }
+      .how-badge { max-width: 100%; }
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 40px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid #1e3a5f;
+    }
+
+    header h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+    header h1 span { color: #38bdf8; }
+    header p { margin-top: 8px; color: #94a3b8; font-size: 0.9rem; }
+
+    .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0d2137;
+      border: 1px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 14px auto 0;
+      max-width: 640px;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .tip svg { flex-shrink: 0; margin-top: 1px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 24px;
+      background: #13131a;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .search-wrap { flex: 1 1 220px; position: relative; }
+    .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #64748b; pointer-events: none; }
+
+    input[type="search"] {
+      width: 100%; padding: 10px 12px 10px 38px;
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 8px; color: #e2e8f0; font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    input[type="search"]:focus { border-color: #38bdf8; }
+    input[type="search"]::placeholder { color: #64748b; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .filter-btn {
+      padding: 8px 14px; border-radius: 20px; border: 1px solid #334155;
+      background: #1e293b; color: #94a3b8; font-size: 0.8rem;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .filter-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+    .filter-btn.active { background: #38bdf8; border-color: #38bdf8; color: #0f172a; font-weight: 600; }
+
+    .stats { padding: 10px 24px; color: #64748b; font-size: 0.82rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px; padding: 8px 24px 40px;
+    }
+
+    .card {
+      background: #1a1a2e; border: 1px solid #1e293b;
+      border-radius: 12px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+
+    .card-top { display: flex; align-items: center; gap: 12px; }
+
+    .logo {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: #0f172a; display: flex; align-items: center;
+      justify-content: center; font-size: 1rem; font-weight: 700;
+      color: #38bdf8; flex-shrink: 0; border: 1px solid #1e3a5f;
+      text-transform: uppercase;
+    }
+
+    .card-info { flex: 1; min-width: 0; }
+    .card-name { font-weight: 600; font-size: 0.95rem; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-meta { font-size: 0.75rem; color: #64748b; margin-top: 2px; }
+
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 500; }
+    .tag-faang    { background: #1e3a5f; color: #7dd3fc; }
+    .tag-cloud    { background: #1e3351; color: #a78bfa; }
+    .tag-fintech  { background: #1e3830; color: #34d399; }
+    .tag-saas     { background: #3b2a1e; color: #fb923c; }
+    .tag-security { background: #2a1e3b; color: #e879f9; }
+    .tag-ai       { background: #1e2e3b; color: #38bdf8; }
+    .tag-ecom     { background: #2e2318; color: #fbbf24; }
+    .tag-hardware { background: #1e2a1e; color: #86efac; }
+    .tag-gaming   { background: #2e1e1e; color: #f87171; }
+    .tag-social   { background: #1e2438; color: #818cf8; }
+    .tag-hr       { background: #2e1e38; color: #f0abfc; }
+    .tag-devtools { background: #1e2e20; color: #6ee7b7; }
+    .tag-other    { background: #1e2028; color: #94a3b8; }
+
+    .btn-row { display: flex; gap: 8px; }
+
+    .btn-alert {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 9px 10px;
+      background: #0c4a6e; border: 1px solid #0369a1;
+      border-radius: 8px; color: #7dd3fc;
+      text-decoration: none; font-size: 0.8rem; font-weight: 600;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-alert:hover { background: #0369a1; color: #fff; border-color: #38bdf8; }
+
+    .btn-jobs {
+      display: flex; align-items: center; justify-content: center;
+      gap: 5px; padding: 9px 12px;
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 8px; color: #94a3b8;
+      text-decoration: none; font-size: 0.8rem;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-jobs:hover { border-color: #64748b; color: #e2e8f0; }
+
+    .alert-source {
+      font-size: 0.68rem; color: #475569; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .alert-source.direct { color: #34d399; }
+    .alert-source.li { color: #60a5fa; }
+
+    .no-results {
+      grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #64748b;
+    }
+    .no-results svg { margin-bottom: 12px; opacity: 0.4; }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; padding: 8px 16px 40px; }
+      .controls { padding: 14px 16px; }
+      header { padding: 28px 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── SIDEBAR ──────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-gem">⚡</div>
+      <div>
+        <div class="logo-title">JobAlert<span>Hub</span></div>
+        <div class="logo-sub">200+ US Tech Companies</div>
+      </div>
+    </div>
+
+    <div class="sidebar-search">
+      <div class="sidebar-search-inner">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" id="search" placeholder="Search companies…" />
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">Categories</div>
+    <nav id="filters">
+      <button class="nav-item active" data-cat="all">
+        <span class="nav-icon">🌐</span>
+        <span class="nav-label">All Companies</span>
+        <span class="nav-count" id="cnt-all">—</span>
+      </button>
+      <button class="nav-item" data-cat="faang">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-label">FAANG+</span>
+        <span class="nav-count" id="cnt-faang">—</span>
+      </button>
+      <button class="nav-item" data-cat="ai">
+        <span class="nav-icon">🤖</span>
+        <span class="nav-label">AI / ML</span>
+        <span class="nav-count" id="cnt-ai">—</span>
+      </button>
+      <button class="nav-item" data-cat="cloud">
+        <span class="nav-icon">☁️</span>
+        <span class="nav-label">Cloud / Infra</span>
+        <span class="nav-count" id="cnt-cloud">—</span>
+      </button>
+      <button class="nav-item" data-cat="fintech">
+        <span class="nav-icon">💳</span>
+        <span class="nav-label">Fintech</span>
+        <span class="nav-count" id="cnt-fintech">—</span>
+      </button>
+      <button class="nav-item" data-cat="saas">
+        <span class="nav-icon">📦</span>
+        <span class="nav-label">SaaS / Enterprise</span>
+        <span class="nav-count" id="cnt-saas">—</span>
+      </button>
+      <button class="nav-item" data-cat="security">
+        <span class="nav-icon">🛡️</span>
+        <span class="nav-label">Security</span>
+        <span class="nav-count" id="cnt-security">—</span>
+      </button>
+      <button class="nav-item" data-cat="ecom">
+        <span class="nav-icon">🛒</span>
+        <span class="nav-label">E-Commerce</span>
+        <span class="nav-count" id="cnt-ecom">—</span>
+      </button>
+      <button class="nav-item" data-cat="hardware">
+        <span class="nav-icon">🔧</span>
+        <span class="nav-label">Hardware / Semis</span>
+        <span class="nav-count" id="cnt-hardware">—</span>
+      </button>
+      <button class="nav-item" data-cat="gaming">
+        <span class="nav-icon">🎮</span>
+        <span class="nav-label">Gaming</span>
+        <span class="nav-count" id="cnt-gaming">—</span>
+      </button>
+      <button class="nav-item" data-cat="social">
+        <span class="nav-icon">💬</span>
+        <span class="nav-label">Social / Media</span>
+        <span class="nav-count" id="cnt-social">—</span>
+      </button>
+      <button class="nav-item" data-cat="hr">
+        <span class="nav-icon">👥</span>
+        <span class="nav-label">HR Tech</span>
+        <span class="nav-count" id="cnt-hr">—</span>
+      </button>
+      <button class="nav-item" data-cat="devtools">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Dev Tools</span>
+        <span class="nav-count" id="cnt-devtools">—</span>
+      </button>
+      <button class="nav-item" data-cat="other">
+        <span class="nav-icon">🚀</span>
+        <span class="nav-label">Other</span>
+        <span class="nav-count" id="cnt-other">—</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-stat">
+        <span>Direct alert pages</span>
+        <strong>2</strong>
+      </div>
+      <div class="sidebar-stat">
+        <span>via LinkedIn alerts</span>
+        <strong>200+</strong>
+      </div>
+      <div class="sidebar-stat" style="margin-top:8px; font-size:0.7rem; color:#374151;">
+        Set Daily frequency on LinkedIn for fastest alerts
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ─────────────────────────────────────────── -->
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <h1>Job Email <span>Alerts</span></h1>
+          <p>One click to subscribe. Get emailed the moment a role opens.</p>
+        </div>
+        <div class="how-badge">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span>Click <strong>"🔔 Set Alert"</strong> → LinkedIn's <em>"Create alert"</em> dialog opens. Set <strong>Daily</strong> and save. Done — emails come straight to your inbox.</span>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-chip accent1">
+          <span class="sc-val" id="total-count">—</span>
+          <span class="sc-label">companies</span>
+        </div>
+        <div class="stat-chip accent2">
+          <span class="sc-val">13</span>
+          <span class="sc-label">categories</span>
+        </div>
+        <div class="stat-chip accent3">
+          <span class="sc-val">2</span>
+          <span class="sc-label">direct alert pages</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-bar" id="stats"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+</div>
+
+<script>
+// alert: direct alert URL  |  alertType: "direct" = company's own page, "li" = LinkedIn
+// jobs: careers/jobs page
+const companies = [
+
+  // ── FAANG+ ──────────────────────────────────────────────────────────────
+  { name: "Google / Alphabet", cat: "faang", desc: "Mountain View, CA",
+    alert: "https://www.linkedin.com/company/google/jobs/", alertType: "li",
+    jobs: "https://careers.google.com/jobs/results/" },
+  { name: "Meta", cat: "faang", desc: "Menlo Park, CA",
+    alert: "https://www.linkedin.com/company/meta/jobs/", alertType: "li",
+    jobs: "https://www.metacareers.com/" },
+  { name: "Amazon", cat: "faang", desc: "Seattle, WA",
+    alert: "https://www.amazon.jobs/en/job_alerts", alertType: "direct",
+    jobs: "https://www.amazon.jobs/en" },
+  { name: "Apple", cat: "faang", desc: "Cupertino, CA",
+    alert: "https://www.linkedin.com/company/apple/jobs/", alertType: "li",
+    jobs: "https://jobs.apple.com/" },
+  { name: "Netflix", cat: "faang", desc: "Los Gatos, CA",
+    alert: "https://www.linkedin.com/company/netflix/jobs/", alertType: "li",
+    jobs: "https://jobs.netflix.com/" },
+  { name: "Microsoft", cat: "faang", desc: "Redmond, WA",
+    alert: "https://careers.microsoft.com/v2/global/en/job-alerts.html", alertType: "direct",
+    jobs: "https://careers.microsoft.com/" },
+
+  // ── AI / ML ─────────────────────────────────────────────────────────────
+  { name: "OpenAI", cat: "ai", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/openai/jobs/", alertType: "li",
+    jobs: "https://openai.com/careers/search/" },
+  { name: "Anthropic", cat: "ai", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/anthropic/jobs/", alertType: "li",
+    jobs: "https://www.anthropic.com/careers" },
+  { name: "xAI", cat: "ai", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/x-ai/jobs/", alertType: "li",
+    jobs: "https://x.ai/careers" },
+  { name: "Mistral AI", cat: "ai", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/mistral-ai/jobs/", alertType: "li",
+    jobs: "https://mistral.ai/careers" },
+  { name: "Cohere", cat: "ai", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/cohere-ai/jobs/", alertType: "li",
+    jobs: "https://cohere.com/careers" },
+  { name: "Scale AI", cat: "ai", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/scaleai/jobs/", alertType: "li",
+    jobs: "https://scale.com/careers" },
+  { name: "Hugging Face", cat: "ai", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/huggingface/jobs/", alertType: "li",
+    jobs: "https://apply.workable.com/huggingface/" },
+  { name: "Perplexity AI", cat: "ai", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/perplexity-ai/jobs/", alertType: "li",
+    jobs: "https://www.perplexity.ai/hub/careers" },
+  { name: "Weights & Biases", cat: "ai", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/wandb/jobs/", alertType: "li",
+    jobs: "https://wandb.ai/site/company/careers" },
+  { name: "DataRobot", cat: "ai", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/datarobot/jobs/", alertType: "li",
+    jobs: "https://www.datarobot.com/careers/" },
+  { name: "C3.ai", cat: "ai", desc: "Redwood City, CA",
+    alert: "https://www.linkedin.com/company/c3-ai/jobs/", alertType: "li",
+    jobs: "https://c3.ai/careers/" },
+
+  // ── Cloud / Infra ────────────────────────────────────────────────────────
+  { name: "AWS (Amazon)", cat: "cloud", desc: "Seattle, WA",
+    alert: "https://www.amazon.jobs/en/job_alerts", alertType: "direct",
+    jobs: "https://www.amazon.jobs/en/business_categories/amazon-web-services" },
+  { name: "Cloudflare", cat: "cloud", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/cloudflare/jobs/", alertType: "li",
+    jobs: "https://www.cloudflare.com/careers/jobs/" },
+  { name: "HashiCorp", cat: "cloud", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/hashicorp/jobs/", alertType: "li",
+    jobs: "https://www.hashicorp.com/careers" },
+  { name: "Datadog", cat: "cloud", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/datadog/jobs/", alertType: "li",
+    jobs: "https://careers.datadoghq.com/" },
+  { name: "New Relic", cat: "cloud", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/new-relic/jobs/", alertType: "li",
+    jobs: "https://newrelic.com/about/careers" },
+  { name: "Splunk", cat: "cloud", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/splunk/jobs/", alertType: "li",
+    jobs: "https://www.splunk.com/en_us/careers.html" },
+  { name: "Fastly", cat: "cloud", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/fastly/jobs/", alertType: "li",
+    jobs: "https://www.fastly.com/about/careers" },
+  { name: "DigitalOcean", cat: "cloud", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/digitalocean/jobs/", alertType: "li",
+    jobs: "https://www.digitalocean.com/careers" },
+  { name: "Twilio", cat: "cloud", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/twilio/jobs/", alertType: "li",
+    jobs: "https://www.twilio.com/en-us/company/jobs" },
+  { name: "Snowflake", cat: "cloud", desc: "Bozeman, MT",
+    alert: "https://www.linkedin.com/company/snowflake-computing/jobs/", alertType: "li",
+    jobs: "https://careers.snowflake.com/us/en" },
+  { name: "Databricks", cat: "cloud", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/databricks/jobs/", alertType: "li",
+    jobs: "https://www.databricks.com/company/careers" },
+  { name: "MongoDB", cat: "cloud", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/mongodbinc/jobs/", alertType: "li",
+    jobs: "https://www.mongodb.com/company/careers" },
+  { name: "Confluent", cat: "cloud", desc: "Mountain View, CA",
+    alert: "https://www.linkedin.com/company/confluent/jobs/", alertType: "li",
+    jobs: "https://careers.confluent.io/" },
+  { name: "Akamai", cat: "cloud", desc: "Cambridge, MA",
+    alert: "https://www.linkedin.com/company/akamai-technologies/jobs/", alertType: "li",
+    jobs: "https://careers.akamai.com/" },
+  { name: "Arista Networks", cat: "cloud", desc: "Santa Clara, CA",
+    alert: "https://www.linkedin.com/company/arista-networks/jobs/", alertType: "li",
+    jobs: "https://www.arista.com/en/careers" },
+  { name: "Nutanix", cat: "cloud", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/nutanix/jobs/", alertType: "li",
+    jobs: "https://www.nutanix.com/company/careers" },
+  { name: "Pure Storage", cat: "cloud", desc: "Mountain View, CA",
+    alert: "https://www.linkedin.com/company/pure-storage/jobs/", alertType: "li",
+    jobs: "https://www.purestorage.com/company/careers.html" },
+  { name: "NetApp", cat: "cloud", desc: "Sunnyvale, CA",
+    alert: "https://www.linkedin.com/company/netapp/jobs/", alertType: "li",
+    jobs: "https://careers.netapp.com/" },
+  { name: "Rubrik", cat: "cloud", desc: "Palo Alto, CA",
+    alert: "https://www.linkedin.com/company/rubrik-inc/jobs/", alertType: "li",
+    jobs: "https://www.rubrik.com/company/careers" },
+  { name: "Mux", cat: "cloud", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/mux-inc/jobs/", alertType: "li",
+    jobs: "https://mux.com/jobs" },
+  { name: "Cloudinary", cat: "cloud", desc: "Santa Clara, CA",
+    alert: "https://www.linkedin.com/company/cloudinary/jobs/", alertType: "li",
+    jobs: "https://cloudinary.com/careers" },
+
+  // ── Fintech ──────────────────────────────────────────────────────────────
+  { name: "Stripe", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/stripe/jobs/", alertType: "li",
+    jobs: "https://stripe.com/jobs" },
+  { name: "Ramp", cat: "fintech", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/ramp/jobs/", alertType: "li",
+    jobs: "https://ramp.com/careers" },
+  { name: "Coinbase", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/coinbase/jobs/", alertType: "li",
+    jobs: "https://www.coinbase.com/careers" },
+  { name: "Robinhood", cat: "fintech", desc: "Menlo Park, CA",
+    alert: "https://www.linkedin.com/company/robinhood/jobs/", alertType: "li",
+    jobs: "https://careers.robinhood.com/" },
+  { name: "Plaid", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/plaid-/jobs/", alertType: "li",
+    jobs: "https://plaid.com/careers/" },
+  { name: "Chime", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/chime-financial/jobs/", alertType: "li",
+    jobs: "https://www.chime.com/careers/" },
+  { name: "Brex", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/brex/jobs/", alertType: "li",
+    jobs: "https://www.brex.com/careers" },
+  { name: "Affirm", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/affirm/jobs/", alertType: "li",
+    jobs: "https://www.affirm.com/careers" },
+  { name: "Klarna", cat: "fintech", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/klarna/jobs/", alertType: "li",
+    jobs: "https://www.klarna.com/careers/" },
+  { name: "Cash App (Block)", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/block-inc/jobs/", alertType: "li",
+    jobs: "https://www.block.xyz/careers" },
+  { name: "PayPal", cat: "fintech", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/paypal/jobs/", alertType: "li",
+    jobs: "https://careers.pypl.com/home.html" },
+  { name: "Visa", cat: "fintech", desc: "Foster City, CA",
+    alert: "https://www.linkedin.com/company/visa/jobs/", alertType: "li",
+    jobs: "https://corporate.visa.com/en/jobs/" },
+  { name: "Mastercard", cat: "fintech", desc: "Purchase, NY",
+    alert: "https://www.linkedin.com/company/mastercard/jobs/", alertType: "li",
+    jobs: "https://careers.mastercard.com/us/en" },
+  { name: "Intuit", cat: "fintech", desc: "Mountain View, CA",
+    alert: "https://www.linkedin.com/company/intuit/jobs/", alertType: "li",
+    jobs: "https://careers.intuit.com/" },
+  { name: "Mercury", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/mercuryhq/jobs/", alertType: "li",
+    jobs: "https://mercury.com/jobs" },
+  { name: "BILL", cat: "fintech", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/bill-com/jobs/", alertType: "li",
+    jobs: "https://www.bill.com/about/careers" },
+  { name: "Navan", cat: "fintech", desc: "Palo Alto, CA",
+    alert: "https://www.linkedin.com/company/navanapp/jobs/", alertType: "li",
+    jobs: "https://navan.com/careers" },
+  { name: "Expensify", cat: "fintech", desc: "Portland, OR",
+    alert: "https://www.linkedin.com/company/expensify/jobs/", alertType: "li",
+    jobs: "https://we.are.expensify.com/apply" },
+  { name: "Marqeta", cat: "fintech", desc: "Oakland, CA",
+    alert: "https://www.linkedin.com/company/marqeta/jobs/", alertType: "li",
+    jobs: "https://www.marqeta.com/company/careers" },
+  { name: "NerdWallet", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/nerdwallet/jobs/", alertType: "li",
+    jobs: "https://www.nerdwallet.com/careers" },
+  { name: "SoFi", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/sofi/jobs/", alertType: "li",
+    jobs: "https://www.sofi.com/careers/" },
+  { name: "Betterment", cat: "fintech", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/betterment/jobs/", alertType: "li",
+    jobs: "https://www.betterment.com/careers" },
+  { name: "Wise", cat: "fintech", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/wiseaccount/jobs/", alertType: "li",
+    jobs: "https://www.wise.jobs/" },
+  { name: "Ripple", cat: "fintech", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/ripple-labs/jobs/", alertType: "li",
+    jobs: "https://ripple.com/careers/" },
+  { name: "Credit Karma", cat: "fintech", desc: "Oakland, CA",
+    alert: "https://www.linkedin.com/company/credit-karma/jobs/", alertType: "li",
+    jobs: "https://www.creditkarma.com/careers" },
+
+  // ── SaaS / Enterprise ───────────────────────────────────────────────────
+  { name: "Salesforce", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/salesforce/jobs/", alertType: "li",
+    jobs: "https://careers.salesforce.com/" },
+  { name: "ServiceNow", cat: "saas", desc: "Santa Clara, CA",
+    alert: "https://www.linkedin.com/company/servicenow/jobs/", alertType: "li",
+    jobs: "https://careers.servicenow.com/" },
+  { name: "Workday", cat: "saas", desc: "Pleasanton, CA",
+    alert: "https://www.linkedin.com/company/workday/jobs/", alertType: "li",
+    jobs: "https://www.workday.com/en-us/company/careers/overview.html" },
+  { name: "Zendesk", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/zendesk/jobs/", alertType: "li",
+    jobs: "https://jobs.lever.co/zendesk" },
+  { name: "HubSpot", cat: "saas", desc: "Cambridge, MA",
+    alert: "https://www.linkedin.com/company/hubspot/jobs/", alertType: "li",
+    jobs: "https://www.hubspot.com/careers" },
+  { name: "Adobe", cat: "saas", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/adobe/jobs/", alertType: "li",
+    jobs: "https://careers.adobe.com/" },
+  { name: "Oracle", cat: "saas", desc: "Austin, TX",
+    alert: "https://www.linkedin.com/company/oracle/jobs/", alertType: "li",
+    jobs: "https://careers.oracle.com/" },
+  { name: "SAP", cat: "saas", desc: "Newtown Square, PA",
+    alert: "https://www.linkedin.com/company/sap/jobs/", alertType: "li",
+    jobs: "https://jobs.sap.com/" },
+  { name: "Atlassian", cat: "saas", desc: "Austin, TX",
+    alert: "https://www.linkedin.com/company/atlassian/jobs/", alertType: "li",
+    jobs: "https://www.atlassian.com/company/careers" },
+  { name: "GitHub", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/github/jobs/", alertType: "li",
+    jobs: "https://github.com/about/careers" },
+  { name: "GitLab", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/gitlab-com/jobs/", alertType: "li",
+    jobs: "https://about.gitlab.com/jobs/" },
+  { name: "Figma", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/figma/jobs/", alertType: "li",
+    jobs: "https://www.figma.com/careers/" },
+  { name: "Notion", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/notionhq/jobs/", alertType: "li",
+    jobs: "https://www.notion.so/careers" },
+  { name: "Asana", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/asana/jobs/", alertType: "li",
+    jobs: "https://asana.com/jobs" },
+  { name: "Monday.com", cat: "saas", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/mondaydotcom/jobs/", alertType: "li",
+    jobs: "https://monday.com/jobs" },
+  { name: "Airtable", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/airtable/jobs/", alertType: "li",
+    jobs: "https://www.airtable.com/careers" },
+  { name: "Zoom", cat: "saas", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/zoom-video-communications/jobs/", alertType: "li",
+    jobs: "https://careers.zoom.us/jobs" },
+  { name: "DocuSign", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/docusign/jobs/", alertType: "li",
+    jobs: "https://careers.docusign.com/" },
+  { name: "Palantir", cat: "saas", desc: "Denver, CO",
+    alert: "https://www.linkedin.com/company/palantir-technologies/jobs/", alertType: "li",
+    jobs: "https://www.palantir.com/careers/" },
+  { name: "Veeva Systems", cat: "saas", desc: "Pleasanton, CA",
+    alert: "https://www.linkedin.com/company/veeva-systems/jobs/", alertType: "li",
+    jobs: "https://careers.veeva.com/" },
+  { name: "Dropbox", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/dropbox/jobs/", alertType: "li",
+    jobs: "https://www.dropbox.com/jobs" },
+  { name: "Box", cat: "saas", desc: "Redwood City, CA",
+    alert: "https://www.linkedin.com/company/box/jobs/", alertType: "li",
+    jobs: "https://www.box.com/en-us/careers" },
+  { name: "Slack", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/slack/jobs/", alertType: "li",
+    jobs: "https://slack.com/careers" },
+  { name: "Gong", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/gong-io/jobs/", alertType: "li",
+    jobs: "https://www.gong.io/careers" },
+  { name: "Outreach", cat: "saas", desc: "Seattle, WA",
+    alert: "https://www.linkedin.com/company/outreach-io/jobs/", alertType: "li",
+    jobs: "https://www.outreach.io/company/careers" },
+  { name: "Salesloft", cat: "saas", desc: "Atlanta, GA",
+    alert: "https://www.linkedin.com/company/salesloft/jobs/", alertType: "li",
+    jobs: "https://salesloft.com/careers/" },
+  { name: "Intercom", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/intercom/jobs/", alertType: "li",
+    jobs: "https://www.intercom.com/careers" },
+  { name: "Freshworks", cat: "saas", desc: "San Mateo, CA",
+    alert: "https://www.linkedin.com/company/freshworks-inc/jobs/", alertType: "li",
+    jobs: "https://careers.smartrecruiters.com/freshworks" },
+  { name: "Klaviyo", cat: "saas", desc: "Boston, MA",
+    alert: "https://www.linkedin.com/company/klaviyo/jobs/", alertType: "li",
+    jobs: "https://careers.klaviyo.com/en/" },
+  { name: "Braze", cat: "saas", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/braze/jobs/", alertType: "li",
+    jobs: "https://www.braze.com/company/careers" },
+  { name: "Qualtrics", cat: "saas", desc: "Provo, UT",
+    alert: "https://www.linkedin.com/company/qualtrics/jobs/", alertType: "li",
+    jobs: "https://www.qualtrics.com/careers/" },
+  { name: "Faire", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/faire-wholesale/jobs/", alertType: "li",
+    jobs: "https://www.faire.com/careers" },
+  { name: "Checkr", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/checkr/jobs/", alertType: "li",
+    jobs: "https://checkr.com/company/careers" },
+  { name: "Samsara", cat: "saas", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/samsara/jobs/", alertType: "li",
+    jobs: "https://www.samsara.com/company/careers" },
+
+  // ── Security ────────────────────────────────────────────────────────────
+  { name: "CrowdStrike", cat: "security", desc: "Austin, TX",
+    alert: "https://www.linkedin.com/company/crowdstrike/jobs/", alertType: "li",
+    jobs: "https://www.crowdstrike.com/en-us/careers/" },
+  { name: "Palo Alto Networks", cat: "security", desc: "Santa Clara, CA",
+    alert: "https://www.linkedin.com/company/palo-alto-networks/jobs/", alertType: "li",
+    jobs: "https://jobs.paloaltonetworks.com/en" },
+  { name: "SentinelOne", cat: "security", desc: "Mountain View, CA",
+    alert: "https://www.linkedin.com/company/sentinelone/jobs/", alertType: "li",
+    jobs: "https://www.sentinelone.com/careers/" },
+  { name: "Okta", cat: "security", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/okta-inc-/jobs/", alertType: "li",
+    jobs: "https://www.okta.com/company/careers/" },
+  { name: "Zscaler", cat: "security", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/zscaler/jobs/", alertType: "li",
+    jobs: "https://www.zscaler.com/careers" },
+  { name: "Wiz", cat: "security", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/wizsecurity/jobs/", alertType: "li",
+    jobs: "https://www.wiz.io/careers" },
+  { name: "CyberArk", cat: "security", desc: "Newton, MA",
+    alert: "https://www.linkedin.com/company/cyberark-software/jobs/", alertType: "li",
+    jobs: "https://careers.cyberark.com/" },
+  { name: "Check Point", cat: "security", desc: "San Carlos, CA",
+    alert: "https://www.linkedin.com/company/check-point-software-technologies/jobs/", alertType: "li",
+    jobs: "https://careers.checkpoint.com/" },
+  { name: "Fortinet", cat: "security", desc: "Sunnyvale, CA",
+    alert: "https://www.linkedin.com/company/fortinet/jobs/", alertType: "li",
+    jobs: "https://www.fortinet.com/corporate/about-us/careers.html" },
+  { name: "Rapid7", cat: "security", desc: "Boston, MA",
+    alert: "https://www.linkedin.com/company/rapid7/jobs/", alertType: "li",
+    jobs: "https://www.rapid7.com/about/careers/" },
+  { name: "Tenable", cat: "security", desc: "Columbia, MD",
+    alert: "https://www.linkedin.com/company/tenable/jobs/", alertType: "li",
+    jobs: "https://www.tenable.com/careers" },
+  { name: "Varonis", cat: "security", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/varonis-systems/jobs/", alertType: "li",
+    jobs: "https://www.varonis.com/careers" },
+  { name: "Darktrace", cat: "security", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/darktrace/jobs/", alertType: "li",
+    jobs: "https://www.darktrace.com/en/careers/" },
+  { name: "JumpCloud", cat: "security", desc: "Louisville, CO",
+    alert: "https://www.linkedin.com/company/jumpcloud/jobs/", alertType: "li",
+    jobs: "https://jumpcloud.com/careers" },
+  { name: "SailPoint", cat: "security", desc: "Austin, TX",
+    alert: "https://www.linkedin.com/company/sailpoint/jobs/", alertType: "li",
+    jobs: "https://www.sailpoint.com/careers/" },
+  { name: "Snyk", cat: "security", desc: "Boston, MA",
+    alert: "https://www.linkedin.com/company/snyk/jobs/", alertType: "li",
+    jobs: "https://snyk.io/careers/" },
+  { name: "Lacework", cat: "security", desc: "Mountain View, CA",
+    alert: "https://www.linkedin.com/company/lacework/jobs/", alertType: "li",
+    jobs: "https://www.lacework.com/careers/" },
+  { name: "Orca Security", cat: "security", desc: "Portland, OR",
+    alert: "https://www.linkedin.com/company/orca-security/jobs/", alertType: "li",
+    jobs: "https://orca.security/about/careers/" },
+  { name: "Proofpoint", cat: "security", desc: "Sunnyvale, CA",
+    alert: "https://www.linkedin.com/company/proofpoint/jobs/", alertType: "li",
+    jobs: "https://proofpoint.wd5.myworkdayjobs.com/ProofpointCareers" },
+  { name: "Mimecast", cat: "security", desc: "Lexington, MA",
+    alert: "https://www.linkedin.com/company/mimecast/jobs/", alertType: "li",
+    jobs: "https://www.mimecast.com/company/careers/" },
+  { name: "Qualys", cat: "security", desc: "Foster City, CA",
+    alert: "https://www.linkedin.com/company/qualys/jobs/", alertType: "li",
+    jobs: "https://www.qualys.com/company/careers/" },
+
+  // ── E-Commerce ──────────────────────────────────────────────────────────
+  { name: "Shopify", cat: "ecom", desc: "Ottawa (remote-first)",
+    alert: "https://www.linkedin.com/company/shopify/jobs/", alertType: "li",
+    jobs: "https://www.shopify.com/careers" },
+  { name: "eBay", cat: "ecom", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/ebay/jobs/", alertType: "li",
+    jobs: "https://careers.ebayinc.com/" },
+  { name: "Etsy", cat: "ecom", desc: "Brooklyn, NY",
+    alert: "https://www.linkedin.com/company/etsy/jobs/", alertType: "li",
+    jobs: "https://careers.etsy.com/" },
+  { name: "Wayfair", cat: "ecom", desc: "Boston, MA",
+    alert: "https://www.linkedin.com/company/wayfair/jobs/", alertType: "li",
+    jobs: "https://www.aboutwayfair.com/careers" },
+  { name: "DoorDash", cat: "ecom", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/doordash/jobs/", alertType: "li",
+    jobs: "https://careersatdoordash.com/" },
+  { name: "Instacart", cat: "ecom", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/instacart/jobs/", alertType: "li",
+    jobs: "https://www.instacart.careers/" },
+  { name: "Grubhub", cat: "ecom", desc: "Chicago, IL",
+    alert: "https://www.linkedin.com/company/grubhub/jobs/", alertType: "li",
+    jobs: "https://careers.grubhub.com/" },
+
+  // ── Hardware / Semiconductors ────────────────────────────────────────────
+  { name: "NVIDIA", cat: "hardware", desc: "Santa Clara, CA",
+    alert: "https://www.linkedin.com/company/nvidia/jobs/", alertType: "li",
+    jobs: "https://www.nvidia.com/en-us/about-nvidia/careers/" },
+  { name: "Intel", cat: "hardware", desc: "Santa Clara, CA",
+    alert: "https://www.linkedin.com/company/intel-corporation/jobs/", alertType: "li",
+    jobs: "https://jobs.intel.com/en" },
+  { name: "AMD", cat: "hardware", desc: "Santa Clara, CA",
+    alert: "https://www.linkedin.com/company/amd/jobs/", alertType: "li",
+    jobs: "https://careers.amd.com/careers-home" },
+  { name: "Qualcomm", cat: "hardware", desc: "San Diego, CA",
+    alert: "https://www.linkedin.com/company/qualcomm/jobs/", alertType: "li",
+    jobs: "https://careers.qualcomm.com/" },
+  { name: "Texas Instruments", cat: "hardware", desc: "Dallas, TX",
+    alert: "https://www.linkedin.com/company/texas-instruments/jobs/", alertType: "li",
+    jobs: "https://careers.ti.com/" },
+  { name: "Broadcom", cat: "hardware", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/broadcom/jobs/", alertType: "li",
+    jobs: "https://careers.broadcom.com/" },
+  { name: "Arm", cat: "hardware", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/arm-holdings/jobs/", alertType: "li",
+    jobs: "https://careers.arm.com/" },
+  { name: "Micron Technology", cat: "hardware", desc: "Boise, ID",
+    alert: "https://www.linkedin.com/company/micron-technology/jobs/", alertType: "li",
+    jobs: "https://careers.micron.com/" },
+  { name: "Western Digital", cat: "hardware", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/western-digital/jobs/", alertType: "li",
+    jobs: "https://jobs.westerndigital.com/" },
+  { name: "Cisco", cat: "hardware", desc: "San Jose, CA",
+    alert: "https://www.linkedin.com/company/cisco/jobs/", alertType: "li",
+    jobs: "https://jobs.cisco.com/" },
+  { name: "IBM", cat: "hardware", desc: "Armonk, NY",
+    alert: "https://www.linkedin.com/company/ibm/jobs/", alertType: "li",
+    jobs: "https://www.ibm.com/employment/" },
+  { name: "Dell Technologies", cat: "hardware", desc: "Round Rock, TX",
+    alert: "https://www.linkedin.com/company/dell-technologies/jobs/", alertType: "li",
+    jobs: "https://jobs.dell.com/" },
+  { name: "HP Inc.", cat: "hardware", desc: "Palo Alto, CA",
+    alert: "https://www.linkedin.com/company/hp/jobs/", alertType: "li",
+    jobs: "https://jobs.hp.com/" },
+  { name: "HPE", cat: "hardware", desc: "Houston, TX",
+    alert: "https://www.linkedin.com/company/hewlett-packard-enterprise/jobs/", alertType: "li",
+    jobs: "https://careers.hpe.com/us/en" },
+
+  // ── Gaming ──────────────────────────────────────────────────────────────
+  { name: "Epic Games", cat: "gaming", desc: "Cary, NC",
+    alert: "https://www.linkedin.com/company/epic-games/jobs/", alertType: "li",
+    jobs: "https://www.epicgames.com/site/en-US/careers" },
+  { name: "Riot Games", cat: "gaming", desc: "Los Angeles, CA",
+    alert: "https://www.linkedin.com/company/riot-games/jobs/", alertType: "li",
+    jobs: "https://www.riotgames.com/en/work-with-us" },
+  { name: "Activision Blizzard", cat: "gaming", desc: "Santa Monica, CA",
+    alert: "https://www.linkedin.com/company/activision-blizzard/jobs/", alertType: "li",
+    jobs: "https://careers.activisionblizzard.com/" },
+  { name: "Electronic Arts", cat: "gaming", desc: "Redwood City, CA",
+    alert: "https://www.linkedin.com/company/electronic-arts/jobs/", alertType: "li",
+    jobs: "https://jobs.ea.com/" },
+  { name: "Roblox", cat: "gaming", desc: "San Mateo, CA",
+    alert: "https://www.linkedin.com/company/roblox/jobs/", alertType: "li",
+    jobs: "https://corp.roblox.com/careers/" },
+  { name: "Unity Technologies", cat: "gaming", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/unity-technologies/jobs/", alertType: "li",
+    jobs: "https://careers.unity.com/" },
+  { name: "Niantic", cat: "gaming", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/niantic-inc/jobs/", alertType: "li",
+    jobs: "https://nianticlabs.com/careers" },
+  { name: "Twitch", cat: "gaming", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/twitch-tv/jobs/", alertType: "li",
+    jobs: "https://www.twitch.tv/jobs" },
+  { name: "Discord", cat: "gaming", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/discord/jobs/", alertType: "li",
+    jobs: "https://discord.com/jobs" },
+  { name: "Valve / Steam", cat: "gaming", desc: "Bellevue, WA",
+    alert: "https://www.linkedin.com/company/valve-corporation/jobs/", alertType: "li",
+    jobs: "https://www.valvesoftware.com/en/jobs" },
+
+  // ── Social / Media ──────────────────────────────────────────────────────
+  { name: "X (Twitter)", cat: "social", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/twitter/jobs/", alertType: "li",
+    jobs: "https://careers.x.com/" },
+  { name: "LinkedIn", cat: "social", desc: "Sunnyvale, CA",
+    alert: "https://www.linkedin.com/company/linkedin/jobs/", alertType: "li",
+    jobs: "https://careers.linkedin.com/" },
+  { name: "Pinterest", cat: "social", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/pinterest/jobs/", alertType: "li",
+    jobs: "https://www.pinterestcareers.com/" },
+  { name: "Snap Inc.", cat: "social", desc: "Santa Monica, CA",
+    alert: "https://www.linkedin.com/company/snap-inc/jobs/", alertType: "li",
+    jobs: "https://careers.snap.com/" },
+  { name: "Reddit", cat: "social", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/reddit-inc/jobs/", alertType: "li",
+    jobs: "https://www.redditinc.com/careers" },
+  { name: "TikTok / ByteDance", cat: "social", desc: "Los Angeles, CA",
+    alert: "https://www.linkedin.com/company/tiktok/jobs/", alertType: "li",
+    jobs: "https://careers.tiktok.com/" },
+  { name: "Spotify", cat: "social", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/spotify/jobs/", alertType: "li",
+    jobs: "https://www.lifeatspotify.com/jobs" },
+  { name: "Quora", cat: "social", desc: "Mountain View, CA",
+    alert: "https://www.linkedin.com/company/quora/jobs/", alertType: "li",
+    jobs: "https://www.quora.com/careers" },
+
+  // ── HR Tech ─────────────────────────────────────────────────────────────
+  { name: "Gusto", cat: "hr", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/gusto/jobs/", alertType: "li",
+    jobs: "https://gusto.com/about/careers" },
+  { name: "Rippling", cat: "hr", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/rippling/jobs/", alertType: "li",
+    jobs: "https://www.rippling.com/careers" },
+  { name: "Lattice", cat: "hr", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/lattice-hq/jobs/", alertType: "li",
+    jobs: "https://lattice.com/careers" },
+  { name: "Carta", cat: "hr", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/cartainc/jobs/", alertType: "li",
+    jobs: "https://job-boards.greenhouse.io/carta" },
+  { name: "BambooHR", cat: "hr", desc: "Lindon, UT",
+    alert: "https://www.linkedin.com/company/bamboohr/jobs/", alertType: "li",
+    jobs: "https://www.bamboohr.com/careers/" },
+  { name: "Greenhouse", cat: "hr", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/greenhouse-software/jobs/", alertType: "li",
+    jobs: "https://www.greenhouse.io/careers" },
+  { name: "Lever", cat: "hr", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/lever-co/jobs/", alertType: "li",
+    jobs: "https://www.lever.co/careers" },
+  { name: "Ashby", cat: "hr", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/ashby-hq/jobs/", alertType: "li",
+    jobs: "https://www.ashbyhq.com/careers" },
+  { name: "Deel", cat: "hr", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/deel-hq/jobs/", alertType: "li",
+    jobs: "https://jobs.ashbyhq.com/deel" },
+  { name: "Remote", cat: "hr", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/remote-com/jobs/", alertType: "li",
+    jobs: "https://remote.com/careers" },
+  { name: "Workato", cat: "hr", desc: "Mountain View, CA",
+    alert: "https://www.linkedin.com/company/workato/jobs/", alertType: "li",
+    jobs: "https://www.workato.com/careers" },
+  { name: "Papaya Global", cat: "hr", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/papaya-global/jobs/", alertType: "li",
+    jobs: "https://www.papayaglobal.com/careers/" },
+
+  // ── Dev Tools ────────────────────────────────────────────────────────────
+  { name: "Sentry", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/getsentry/jobs/", alertType: "li",
+    jobs: "https://sentry.io/careers/" },
+  { name: "LaunchDarkly", cat: "devtools", desc: "Oakland, CA",
+    alert: "https://www.linkedin.com/company/launchdarkly/jobs/", alertType: "li",
+    jobs: "https://launchdarkly.com/careers/" },
+  { name: "PagerDuty", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/pagerduty/jobs/", alertType: "li",
+    jobs: "https://www.pagerduty.com/careers/" },
+  { name: "Grafana Labs", cat: "devtools", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/grafana-labs/jobs/", alertType: "li",
+    jobs: "https://grafana.com/careers/" },
+  { name: "JFrog", cat: "devtools", desc: "Sunnyvale, CA",
+    alert: "https://www.linkedin.com/company/jfrog/jobs/", alertType: "li",
+    jobs: "https://jfrog.com/careers/" },
+  { name: "Elastic", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/elastic-co/jobs/", alertType: "li",
+    jobs: "https://www.elastic.co/about/careers" },
+  { name: "Cockroach Labs", cat: "devtools", desc: "New York, NY",
+    alert: "https://www.linkedin.com/company/cockroach-labs/jobs/", alertType: "li",
+    jobs: "https://www.cockroachlabs.com/careers/" },
+  { name: "Supabase", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/supabase/jobs/", alertType: "li",
+    jobs: "https://supabase.com/careers" },
+  { name: "PlanetScale", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/planetscale/jobs/", alertType: "li",
+    jobs: "https://planetscale.com/careers" },
+  { name: "PostHog", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/posthog/jobs/", alertType: "li",
+    jobs: "https://posthog.com/careers" },
+  { name: "Amplitude", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/amplitude-analytics/jobs/", alertType: "li",
+    jobs: "https://amplitude.com/careers" },
+  { name: "Mixpanel", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/mixpanel/jobs/", alertType: "li",
+    jobs: "https://mixpanel.com/jobs/" },
+  { name: "Dynatrace", cat: "devtools", desc: "Waltham, MA",
+    alert: "https://www.linkedin.com/company/dynatrace/jobs/", alertType: "li",
+    jobs: "https://careers.dynatrace.com/" },
+  { name: "Miro", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/mirohq/jobs/", alertType: "li",
+    jobs: "https://miro.com/careers/" },
+  { name: "Canva", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/canva/jobs/", alertType: "li",
+    jobs: "https://www.canva.com/careers/" },
+  { name: "Loom", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/loommedia/jobs/", alertType: "li",
+    jobs: "https://www.loom.com/careers" },
+  { name: "Contentful", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/contentful/jobs/", alertType: "li",
+    jobs: "https://www.contentful.com/careers/" },
+  { name: "Calendly", cat: "devtools", desc: "Atlanta, GA",
+    alert: "https://www.linkedin.com/company/calendly/jobs/", alertType: "li",
+    jobs: "https://careers.calendly.com/" },
+  { name: "Vercel", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/vercel/jobs/", alertType: "li",
+    jobs: "https://vercel.com/careers" },
+  { name: "Replit", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/replit/jobs/", alertType: "li",
+    jobs: "https://replit.com/site/careers" },
+  { name: "Linear", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/linear-app/jobs/", alertType: "li",
+    jobs: "https://linear.app/careers" },
+  { name: "Retool", cat: "devtools", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/retool-inc/jobs/", alertType: "li",
+    jobs: "https://retool.com/careers" },
+
+  // ── Other Notable ────────────────────────────────────────────────────────
+  { name: "Tesla", cat: "other", desc: "Austin, TX",
+    alert: "https://www.linkedin.com/company/tesla-motors/jobs/", alertType: "li",
+    jobs: "https://www.tesla.com/careers" },
+  { name: "SpaceX", cat: "other", desc: "Hawthorne, CA",
+    alert: "https://www.linkedin.com/company/spacex/jobs/", alertType: "li",
+    jobs: "https://www.spacex.com/careers/" },
+  { name: "Uber", cat: "other", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/uber-com/jobs/", alertType: "li",
+    jobs: "https://www.uber.com/us/en/careers/" },
+  { name: "Lyft", cat: "other", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/lyft/jobs/", alertType: "li",
+    jobs: "https://www.lyft.com/careers" },
+  { name: "Airbnb", cat: "other", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/airbnb/jobs/", alertType: "li",
+    jobs: "https://careers.airbnb.com/" },
+  { name: "Waymo", cat: "other", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/waymo/jobs/", alertType: "li",
+    jobs: "https://waymo.com/careers/" },
+  { name: "Rivian", cat: "other", desc: "Irvine, CA",
+    alert: "https://www.linkedin.com/company/rivian/jobs/", alertType: "li",
+    jobs: "https://rivian.com/careers" },
+  { name: "Anduril Industries", cat: "other", desc: "Costa Mesa, CA",
+    alert: "https://www.linkedin.com/company/anduril-industries/jobs/", alertType: "li",
+    jobs: "https://www.anduril.com/careers/" },
+  { name: "Cruise", cat: "other", desc: "San Francisco, CA",
+    alert: "https://www.linkedin.com/company/cruise-llc/jobs/", alertType: "li",
+    jobs: "https://getcruise.com/careers/" },
+  { name: "Lucid Motors", cat: "other", desc: "Newark, CA",
+    alert: "https://www.linkedin.com/company/lucid-motors/jobs/", alertType: "li",
+    jobs: "https://lucidmotors.com/careers" },
+  { name: "DraftKings", cat: "other", desc: "Boston, MA",
+    alert: "https://www.linkedin.com/company/draftkings/jobs/", alertType: "li",
+    jobs: "https://careers.draftkings.com/" },
+  { name: "Nuro", cat: "other", desc: "Mountain View, CA",
+    alert: "https://www.linkedin.com/company/nuro-inc/jobs/", alertType: "li",
+    jobs: "https://nuro.ai/careerspage" },
+];
+
+// ── helpers ──────────────────────────────────────────────
+function alertUrl(c) {
+  if (c.alertType === 'direct') return c.alert;
+  const q = encodeURIComponent(c.name);
+  return `https://www.linkedin.com/jobs/search/?keywords=${q}&alertAction=createAlert`;
+}
+
+function initials(name) {
+  return name.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase();
+}
+
+const LABEL = {
+  faang:"FAANG+", ai:"AI / ML", cloud:"Cloud", fintech:"Fintech",
+  saas:"SaaS", security:"Security", ecom:"E-Com", hardware:"Hardware",
+  gaming:"Gaming", social:"Social", hr:"HR Tech", devtools:"Dev Tools", other:"Other"
+};
+
+const TIER = {
+  faang:"S TIER", ai:"A TIER", cloud:"A TIER", fintech:"B TIER",
+  saas:"B TIER", security:"B TIER", ecom:"B TIER", hardware:"B TIER",
+  gaming:"B TIER", social:"B TIER", hr:"B TIER", devtools:"B TIER", other:"C TIER"
+};
+
+// ── state ─────────────────────────────────────────────────
+let activeFilter = "all";
+let searchQuery  = "";
+
+// ── counts in sidebar ─────────────────────────────────────
+function updateCounts() {
+  const cats = ["all","faang","ai","cloud","fintech","saas","security",
+                "ecom","hardware","gaming","social","hr","devtools","other"];
+  cats.forEach(cat => {
+    const el = document.getElementById(`cnt-${cat}`);
+    if (!el) return;
+    el.textContent = cat === "all"
+      ? companies.length
+      : companies.filter(c => c.cat === cat).length;
+  });
+  document.getElementById("total-count").textContent = companies.length;
+}
+
+// ── render ────────────────────────────────────────────────
+function render() {
+  const q = searchQuery.toLowerCase();
+  const filtered = companies.filter(c => {
+    const matchCat  = activeFilter === "all" || c.cat === activeFilter;
+    const matchName = c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+    return matchCat && matchName;
+  });
+
+  const stats = document.getElementById("stats");
+  stats.innerHTML = `Showing <strong>${filtered.length}</strong> of ${companies.length} companies`;
+
+  const grid = document.getElementById("grid");
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="no-results">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <p>No companies match "<strong>${searchQuery}</strong>"</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(c => `
+    <div class="card cat-${c.cat}">
+      <div class="card-accent-line"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="c-logo" style="position:relative;">
+            ${initials(c.name)}
+            <span class="tier-badge">${TIER[c.cat]}</span>
+          </div>
+          <div class="c-info">
+            <div class="c-name">${c.name}</div>
+            <div class="c-meta">
+              <span class="c-location">📍 ${c.desc}</span>
+              <span class="c-tag">${LABEL[c.cat]}</span>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn-alert" href="${alertUrl(c)}" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            🔔 Set Alert
+          </a>
+          <a class="btn-jobs" href="${c.jobs}" target="_blank" rel="noopener noreferrer">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z"/>
+            </svg>
+            Jobs
+          </a>
+        </div>
+        <div class="alert-source ${c.alertType}">
+          ${c.alertType === 'direct'
+            ? '✅ Direct alert page — enter email &amp; subscribe'
+            : '🔗 LinkedIn → click <strong>"Create alert"</strong> → set Daily'}
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ── sidebar filter ────────────────────────────────────────
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".nav-item");
+  if (!btn) return;
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeFilter = btn.dataset.cat;
+  render();
+});
+
+// ── search ────────────────────────────────────────────────
+document.getElementById("search").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  render();
+});
+
+updateCounts();
+render();
+</script>
+</body>
+</html>
+
